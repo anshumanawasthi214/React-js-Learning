@@ -1,5 +1,6 @@
 import { useState,useEffect } from "react";
 import { useCookies } from "react-cookie";
+import { useCaptcha } from "../hooks/useCaptcha";
 
 export default function UserLogin(){
 
@@ -8,6 +9,7 @@ export default function UserLogin(){
         Username:'',
         Password:''
     });
+    const {code,refreshCaptcha}=useCaptcha();
 
     
     function handleUsername(e){
@@ -40,6 +42,8 @@ export default function UserLogin(){
             alert("Please login");
         }
     })
+
+    
     
 
   return(
@@ -50,6 +54,9 @@ export default function UserLogin(){
             <dd><input type="text" onChange={handleUsername}/></dd>
             <dt>Password</dt>
             <dd><input type="text" onChange={handlePassword}/></dd>
+            <dt>Verify Code</dt>
+            <dd>{code} <button onClick={refreshCaptcha}>Generate New Code</button></dd>
+            
         </dl>
         <button onClick={HandleLogin}>Login</button>
         <hr/>
